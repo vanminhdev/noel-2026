@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Giáng Sinh An Lành</title>
+<meta name="claude:search" content="Thiệp Giáng Sinh trực tuyến có ảnh, nhạc nền và tuyết rơi. Bấm nút mở thiệp để xem và nghe nhạc. A Christmas greeting card with music and falling snow.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f3d58c;--cream:#fff8ec;--red:#a4202c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100svh;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-weight:300;color:var(--cream);background:radial-gradient(circle at 50% 20%,#1d5a45,#0b2a22 55%,#06150f) fixed;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{min-height:100svh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px 64px;padding:28px 18px 90px}
+figure{padding:10px;background:var(--cream);border-radius:14px;box-shadow:0 24px 60px #0008,0 0 0 2px var(--gold);transform:rotate(-1.5deg)}
+figure img{display:block;width:min(84vw,430px);max-height:76svh;object-fit:cover;aspect-ratio:2/3;border-radius:8px}
+.text{max-width:420px;text-align:center}
+h1{font:700 clamp(3rem,9vw,4.8rem)/1.15 'Dancing Script',cursive;color:var(--gold);text-shadow:0 0 24px #f3d58c66}
+.sub{letter-spacing:.3em;text-transform:uppercase;font-weight:500;font-size:.8rem;margin-bottom:10px}
+.text h1+p{margin-top:16px;line-height:1.8}
+</style>
+<main>
+  <figure><img src="photo.jpg" alt="Ảnh Giáng Sinh"></figure>
+  <section class="text">
+    <p class="sub">Merry Christmas 2026</p>
+    <h1>Giáng Sinh<br>An Lành</h1>
+    <p>Vợ yêu của anh, chúc em một mùa Noel thật ấm áp và hạnh phúc. Chúc em luôn mạnh khỏe, xinh đẹp và cười thật nhiều. Cảm ơn em đã ở bên anh. Anh yêu em! ❤️</p>
+  </section>
+</main>
+
+<style>
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#music{position:fixed;right:16px;bottom:16px;z-index:3;border:1px solid var(--gold);background:#06150fdd;color:var(--cream);border-radius:99px;padding:11px 18px;font:500 .9rem 'Be Vietnam Pro',sans-serif;cursor:pointer}
+#cover{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle,#1d5a45,#06150f);transition:opacity .8s,visibility .8s}
+#cover.gone{opacity:0;visibility:hidden}
+#cover span{font-size:4rem}
+#cover button{border:0;border-radius:99px;padding:15px 34px;background:var(--red);color:var(--cream);font:500 1.05rem 'Be Vietnam Pro',sans-serif;box-shadow:0 0 0 2px var(--gold);cursor:pointer}
+</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button id="music" type="button">🔇 Bật nhạc</button>
+<div id="cover">
+  <span aria-hidden="true">🎄</span>
+  <p>Gửi vợ yêu, anh có một tấm thiệp cho em</p>
+  <button id="open" type="button">🎁 Mở thiệp</button>
+</div>
+<audio id="audio" src="music.mp3" loop preload="auto"></audio>
+
+<script>
+const $=id=>document.getElementById(id), audio=$('audio'), btn=$('music');
+const sync=()=>btn.textContent=audio.paused?'🔇 Bật nhạc':'🎵 Tắt nhạc';
+const play=()=>audio.play().catch(sync);
+audio.addEventListener('play',sync); audio.addEventListener('pause',sync);
+btn.onclick=()=>audio.paused?play():audio.pause();
+$('open').onclick=()=>{$('cover').classList.add('gone');play()};
+
+const c=$('snow'),g=c.getContext('2d');
+let W,H;
+const resize=()=>{W=c.width=innerWidth;H=c.height=innerHeight};
+resize(); addEventListener('resize',resize);
+const flakes=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.4,s:.0006+Math.random()*.0012,p:Math.random()*6}));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(t){
+  g.clearRect(0,0,W,H); g.fillStyle='#fffc';
+  for(const f of flakes){
+    f.y=(f.y+f.s)%1;
+    g.beginPath(); g.arc(f.x*W+Math.sin(t/1200+f.p)*14,f.y*H,f.r,0,7); g.fill();
+  }
+  if(!still) requestAnimationFrame(draw);
+}
+draw(0);
+</script>
+</body>
+</html>
