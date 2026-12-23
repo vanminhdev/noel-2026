@@ -18,17 +18,33 @@ body{min-height:100vh;min-height:100svh;font-family:'Be Vietnam Pro',system-ui,s
 <style>
 main{min-height:100svh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px 64px;padding:28px 18px 90px}
 figure{padding:10px;background:var(--cream);border-radius:14px;box-shadow:0 24px 60px #0008,0 0 0 2px var(--gold);transform:rotate(-1.5deg)}
-figure img{display:block;width:min(84vw,430px);max-height:76svh;object-fit:cover;aspect-ratio:2/3;border-radius:8px}
+figure img{display:block;width:auto;height:auto;max-width:min(84vw,430px);max-height:76vh;max-height:76svh;border-radius:8px}
 .text{max-width:420px;text-align:center}
 h1{font:700 clamp(3rem,9vw,4.8rem)/1.15 'Dancing Script',cursive;color:var(--gold);text-shadow:0 0 24px #f3d58c66}
 .sub{letter-spacing:.3em;text-transform:uppercase;font-weight:500;font-size:.8rem;margin-bottom:10px}
 .text h1+p{margin-top:16px;line-height:1.8}
+@media (max-width:700px) and (orientation:portrait){
+  main{flex-direction:column;flex-wrap:nowrap;gap:14px;padding:14px 16px}
+  figure{padding:7px}
+  figure img{max-height:54vh;max-height:54svh}
+  h1{font-size:clamp(1.75rem,9vw,3rem);white-space:nowrap}
+  h1 br{display:none}
+  .sub{font-size:.68rem;margin-bottom:4px}
+  .text p+p,.text h1+p{margin-top:8px;font-size:.9rem;line-height:1.6}
+}
+@media (orientation:landscape) and (max-height:520px){
+  main{flex-wrap:nowrap;gap:28px;padding:12px 20px}
+  figure{padding:6px;flex:none}
+  figure img{max-height:calc(100vh - 40px);max-height:calc(100svh - 40px);max-width:45vw}
+  h1{font-size:2.6rem}
+  .text p+p,.text h1+p{margin-top:10px;font-size:.9rem;line-height:1.6}
+}
 </style>
 <main>
   <figure><img src="photo.jpg" alt="Ảnh Giáng Sinh"></figure>
   <section class="text">
     <p class="sub">Merry Christmas 2026</p>
-    <h1>Giáng Sinh<br>An Lành</h1>
+    <h1>Giáng Sinh <br>An Lành</h1>
     <p>Vợ yêu của anh, chúc em một mùa Noel thật ấm áp và hạnh phúc. Chúc em luôn mạnh khỏe, xinh đẹp và cười thật nhiều. Cảm ơn em đã ở bên anh. Anh yêu em! ❤️</p>
   </section>
 </main>
@@ -36,6 +52,7 @@ h1{font:700 clamp(3rem,9vw,4.8rem)/1.15 'Dancing Script',cursive;color:var(--gol
 <style>
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #music{position:fixed;right:16px;bottom:16px;z-index:3;border:1px solid var(--gold);background:#06150fdd;color:var(--cream);border-radius:99px;padding:11px 18px;font:500 .9rem 'Be Vietnam Pro',sans-serif;cursor:pointer}
+@media (max-width:700px),(max-height:520px){#music{top:10px;right:10px;bottom:auto;padding:8px 12px;font-size:.75rem}}
 #cover{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle,#1d5a45,#06150f);transition:opacity .8s,visibility .8s}
 #cover.gone{opacity:0;visibility:hidden}
 #cover span{font-size:4rem}
